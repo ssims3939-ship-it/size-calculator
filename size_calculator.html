@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>자동 견적 계산기</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 30px;
+    }
+    .box {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    h1 {
+      color: red;
+    }
+    input, select {
+      width: 120px;
+      padding: 8px;
+      margin: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>자동견적계산기</h1>
+
+  <div>
+    가로 <input type="number" id="width" placeholder="cm">
+    세로 <input type="number" id="height" placeholder="cm">
+  </div>
+
+  <div>
+    재질
+    <select id="material">
+      <option value="premium">프리미엄 비닐</option>
+      <option value="urethane">우레탄</option>
+    </select>
+  </div>
+
+  <button onclick="calculate()">계산하기</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function calculate() {
+    const w = Number(document.getElementById("width").value);
+    const h = Number(document.getElementById("height").value);
+    const material = document.getElementById("material").value;
+
+    if (!w || !h) {
+      document.getElementById("result").innerText = "가로, 세로 값을 입력하세요.";
+      return;
+    }
+
+    // 작은 값 = 기준 폭, 큰 값 = 길이
+    const base = Math.min(w, h);
+    const length = Math.max(w, h);
+
+    // 기준 폭 10cm 단위 올림
+    const baseWidth = Math.ceil(base / 10) * 10;
+
+    // 재질별 수량 계산
+    let unit = material === "premium" ? 10 : 5;
+    let quantity = Math.ceil(length / unit);
+
+    document.getElementById("result").innerText =
+      `폭 ${baseWidth}cm × ${unit}cm (구매수량 ${quantity}개)`;
+  }
+</script>
+
+</body>
+</html>
